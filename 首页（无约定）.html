@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家长首页</title>
+    <style id="theme-vars">
+/* 不催打卡 — Brand Design Tokens */
+/* Target: 12-18岁青少年家庭场景, 温暖友好轻松 */
+:root {
+  /* === Brand Primary === */
+  --brand-primary: #FF8C42;
+  --brand-primary-light: #FFA76B;
+  --brand-primary-lighter: #FFC698;
+  --brand-primary-lightest: #FFF0E0;
+  --brand-primary-dark: #E67530;
+
+  /* === Growth Green (semantic only, not brand identity) === */
+  --brand-green: #4CAF50;
+  --brand-green-light: #81C784;
+  --brand-green-lighter: #C8E6C9;
+  --brand-green-lightest: #E8F5E9;
+
+  /* === Emphasis / Alert === */
+  --brand-alert: #FF6B6B;
+  --brand-alert-light: #FF9E9E;
+  --brand-alert-lighter: #FFD4D4;
+
+  /* === Neutrals === */
+  --color-bg: #FFF8F0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #FFF1E2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E6D8;
+  --color-border-subtle: #F8F0E6;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #FFFFFF;
+
+  --color-text-link: #FF8C42;
+  --color-text-link-hover: #E67530;
+
+  /* === State Colors (semantic only) === */
+  --state-success: #4CAF50;
+  --state-warning: #FFB74D;
+  --state-error: #FF6B6B;
+  --state-info: #64B5F6;
+
+  /* === Typography === */
+  --font-family-base: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === Spacing === */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* === Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--brand-primary);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased" style="background: var(--color-bg); padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));">
+
+    <main class="px-4 pb-4">
+
+      <!-- ========== Top Profile Bar ========== -->
+      <div class="flex items-center py-3">
+        <!-- Avatar + Nickname -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 21v-2a3 3 0 013-3h8a3 3 0 013 3v2"></path>
+            </svg>
+          </div>
+          <span class="text-sm font-medium" style="color: var(--color-text-primary);">妈妈</span>
+        </div>
+      </div>
+
+      <!-- ========== Child Tab Switcher ========== -->
+      <div class="flex items-center gap-3 py-2 pb-3 overflow-x-auto no-scrollbar">
+        <!-- Tab: 小明 (selected) -->
+        <button data-dom-id="tab-child-xiaoming" class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" style="background: none; border: none;">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center ring-2 ring-offset-1" style="background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%); ring-color: var(--brand-primary); --tw-ring-offset-color: var(--color-bg);">
+            <span class="text-white font-bold text-sm">明</span>
+          </div>
+          <span class="text-xs font-semibold" style="color: var(--brand-primary);">小明</span>
+          <!-- Active indicator dot -->
+          <div class="w-1 h-1 rounded-full" style="background: var(--brand-primary);"></div>
+        </button>
+
+        <!-- Tab: 小红 -->
+        <button data-dom-id="tab-child-xiaohong" class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" style="background: none; border: none;">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center ring-1 ring-offset-1 opacity-70" style="background: linear-gradient(135deg, #F48FB1, #EC407A); ring-color: var(--color-border); --tw-ring-offset-color: var(--color-bg);">
+            <span class="text-white font-bold text-sm">红</span>
+          </div>
+          <span class="text-xs font-medium" style="color: var(--color-text-tertiary);">小红</span>
+          <div class="w-1 h-1 rounded-full" style="background: transparent;"></div>
+        </button>
+
+        <!-- Tab: Add Child -->
+        <button data-dom-id="btn-add-child" class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" style="background: none; border: none;">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center border-2 border-dashed" style="border-color: var(--color-border);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <span class="text-xs font-medium" style="color: var(--color-text-tertiary);">添加</span>
+          <div class="w-1 h-1 rounded-full" style="background: transparent;"></div>
+        </button>
+      </div>
+
+
+      <!-- ========== Function Entry Area ========== -->
+      <div class="mb-4">
+        <div class="grid grid-cols-2 gap-3">
+
+          <!-- Card 1: New Agreement -->
+          <button class="flex flex-col items-center p-4 rounded-xl cursor-pointer transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 active:scale-[0.97]" style="background: var(--color-surface); box-shadow: var(--shadow-sm); border: none; border-radius: 12px;" data-dom-id="btn-new-agreement" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center mb-2.5" style="background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold mb-0.5 whitespace-nowrap" style="color: var(--color-text-primary);">新建约定</span>
+            <span class="text-xs text-center leading-tight" style="color: var(--color-text-tertiary);">和孩子约定新的健康目标</span>
+          </button>
+
+          <!-- Card 2: Check-in Records (no red badge) -->
+          <button class="flex flex-col items-center p-4 rounded-xl cursor-pointer transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 active:scale-[0.97]" style="background: var(--color-surface); box-shadow: var(--shadow-sm); border: none; border-radius: 12px;" data-dom-id="btn-records" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center mb-2.5" style="background: var(--brand-green);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="12" width="4" height="9" rx="1"></rect>
+                <rect x="10" y="7" width="4" height="14" rx="1"></rect>
+                <rect x="17" y="3" width="4" height="18" rx="1"></rect>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold mb-0.5 whitespace-nowrap" style="color: var(--color-text-primary);">打卡记录</span>
+            <span class="text-xs text-center leading-tight" style="color: var(--color-text-tertiary);">查看孩子发送的打卡记录</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- ========== Section Divider ========== -->
+      <div class="h-px mb-4" style="background: var(--color-border-subtle);"></div>
+
+      <!-- ========== Empty State ========== -->
+      <div class="flex flex-col items-center justify-center py-10 px-6">
+        <!-- Dashed circle with agreement icon -->
+        <div class="w-[120px] h-[120px] rounded-full flex items-center justify-center border-2 border-dashed mb-5" style="border-color: var(--color-border);">
+          <!-- SVG: Document with heart — represents an agreement/promise -->
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Document outline -->
+            <path d="M12 6C12 4.89543 12.8954 4 14 4H28L36 12V42C36 43.1046 35.1046 44 34 44H14C12.8954 44 12 43.1046 12 42V6Z" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Document fold corner -->
+            <path d="M28 4V10C28 11.1046 28.8954 12 30 12H36" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Document lines (text representation) -->
+            <line x1="18" y1="20" x2="30" y2="20" stroke="var(--brand-primary-light)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="18" y1="25" x2="27" y2="25" stroke="var(--brand-primary-light)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="18" y1="30" x2="24" y2="30" stroke="var(--brand-primary-light)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+            <!-- Heart at bottom-right of document -->
+            <path d="M30 34C30 34 26 37 24.5 38.5C23 37 20 34 20 34C19 33 19 31.5 20 30.5C21 29.5 22.5 29.5 24 31L24.5 31.5L25 31C26.5 29.5 28 29.5 29 30.5C30 31.5 30 33 30 34Z" fill="var(--brand-primary-light)" stroke="var(--brand-primary)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <!-- Title -->
+        <h2 class="text-base font-semibold mb-2" style="color: var(--color-text-primary);">还没有约定</h2>
+        <!-- Description -->
+        <p class="text-sm text-center leading-relaxed max-w-[240px]" style="color: var(--color-text-tertiary);">和孩子商量一个健康目标，<br/>点击上方「新建约定」开始创建吧</p>
+      </div>
+
+    <!-- ========== Fixed Bottom Tab Bar ========== -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 border-t flex items-start justify-around" style="height: 56px; background: var(--color-surface); border-color: var(--color-border-subtle); padding-bottom: env(safe-area-inset-bottom, 0px);">
+      <!-- Tab 1: 首页 (selected) -->
+      <button class="flex flex-col items-center pt-2 pb-1 cursor-pointer transition-colors duration-150 focus-visible:outline-none" style="background: transparent; border: none; min-width: 56px;" data-dom-id="tab-home" data-tab-key="home" data-active="true" aria-label="首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--brand-primary)" stroke="var(--brand-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22" fill="var(--color-bg)" stroke="var(--brand-primary)" stroke-width="1.5"></polyline>
+        </svg>
+        <span class="text-xs mt-0.5 font-medium" style="color: var(--brand-primary);">首页</span>
+      </button>
+      <!-- Tab 2: 消息 -->
+      <button class="flex flex-col items-center pt-2 pb-1 cursor-pointer transition-colors duration-150 focus-visible:outline-none" style="background: transparent; border: none; min-width: 56px;" data-dom-id="tab-messages" data-tab-key="messages" aria-label="消息">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-text-tertiary);">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 01-3.46 0"></path>
+        </svg>
+        <span class="text-xs mt-0.5" style="color: var(--color-text-tertiary);">消息</span>
+      </button>
+      <!-- Tab 3: 我的 -->
+      <button class="flex flex-col items-center pt-2 pb-1 cursor-pointer transition-colors duration-150 focus-visible:outline-none" style="background: transparent; border: none; min-width: 56px;" data-dom-id="tab-profile" data-tab-key="profile" aria-label="我的">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-text-tertiary);">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 21v-2a3 3 0 013-3h8a3 3 0 013 3v2"></path>
+        </svg>
+        <span class="text-xs mt-0.5" style="color: var(--color-text-tertiary);">我的</span>
+      </button>
+    </nav>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

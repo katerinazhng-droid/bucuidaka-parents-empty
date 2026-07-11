@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 不催打卡</title>
+    <style id="theme-vars">
+/* 不催打卡 — Brand Design Tokens */
+/* Target: 12-18岁青少年家庭场景, 温暖友好轻松 */
+:root {
+  /* === Brand Primary === */
+  --brand-primary: #FF8C42;
+  --brand-primary-light: #FFA76B;
+  --brand-primary-lighter: #FFC698;
+  --brand-primary-lightest: #FFF0E0;
+  --brand-primary-dark: #E67530;
+
+  /* === Growth Green (semantic only, not brand identity) === */
+  --brand-green: #4CAF50;
+  --brand-green-light: #81C784;
+  --brand-green-lighter: #C8E6C9;
+  --brand-green-lightest: #E8F5E9;
+
+  /* === Emphasis / Alert === */
+  --brand-alert: #FF6B6B;
+  --brand-alert-light: #FF9E9E;
+  --brand-alert-lighter: #FFD4D4;
+
+  /* === Neutrals === */
+  --color-bg: #FFF8F0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #FFF1E2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E6D8;
+  --color-border-subtle: #F8F0E6;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #FFFFFF;
+
+  --color-text-link: #FF8C42;
+  --color-text-link-hover: #E67530;
+
+  /* === State Colors (semantic only) === */
+  --state-success: #4CAF50;
+  --state-warning: #FFB74D;
+  --state-error: #FF6B6B;
+  --state-info: #64B5F6;
+
+  /* === Typography === */
+  --font-family-base: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === Spacing === */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* === Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--brand-primary);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="relative flex flex-col items-center min-h-screen overflow-hidden" style="background: var(--color-bg);">
+
+      <!-- ===== 1. TOP DECORATION: Sun & leaf (same as role-select) ===== -->
+      <svg class="absolute top-2 right-2 pointer-events-none" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="opacity: 0.2;">
+        <!-- Small sun arc -->
+        <path d="M58 12C64 12 70 16 72 22" stroke="#FF8C42" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M60 8C62 8 64 10 64 12" stroke="#FF8C42" stroke-width="1.5" stroke-linecap="round"></path>
+        <!-- Leaf 1 -->
+        <path d="M62 28C58 24 54 26 52 30C50 34 54 38 58 36C62 34 64 32 62 28Z" fill="#FF8C42"></path>
+        <!-- Leaf 2 -->
+        <path d="M68 36C65 33 61 34 60 37C59 40 62 43 65 41C68 39 70 38 68 36Z" fill="#FF8C42"></path>
+        <!-- Curved leaf line -->
+        <path d="M56 42C52 38 48 40 46 44" stroke="#FF8C42" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+
+      <!-- ===== 2. ILLUSTRATION: Child reading a book with a lamp ===== -->
+      <div class="relative mt-8 mb-3 flex-shrink-0" style="width: 180px; height: 180px;">
+        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 100%; height: 100%;">
+          <!-- Small star in top-right corner -->
+          <path d="M155 18L157.5 24L164 24.5L159 28.5L160.5 35L155 31.5L149.5 35L151 28.5L146 24.5L152.5 24Z" fill="#FFD54F" opacity="0.7"></path>
+
+          <!-- Tiny heart floating nearby -->
+          <path d="M30 28C30 25.8 31.6 24 33.5 24C35.4 24 37 25.8 37 28C37 31.5 33.5 34 33.5 34C33.5 34 30 31.5 30 28Z" fill="#FF8C42" opacity="0.35"></path>
+
+          <!-- Small leaf decoration (bottom-left) -->
+          <path d="M22 148C20 144 16 143 14 146C12 149 15 152 18 151C21 150 22 149 22 148Z" fill="#81C784" opacity="0.5"></path>
+          <path d="M14 146C12 150 10 155 12 158" stroke="#81C784" stroke-width="1.5" stroke-linecap="round" opacity="0.4"></path>
+
+          <!-- Ground / floor circle -->
+          <ellipse cx="90" cy="168" rx="60" ry="8" fill="#81C784" opacity="0.2"></ellipse>
+
+          <!-- === Desk / surface === -->
+          <rect x="40" y="128" width="100" height="6" rx="3" fill="#FFC698"></rect>
+          <!-- Desk legs -->
+          <rect x="50" y="134" width="4" height="24" rx="2" fill="#FFA76B"></rect>
+          <rect x="126" y="134" width="4" height="24" rx="2" fill="#FFA76B"></rect>
+
+          <!-- === Book on desk === -->
+          <!-- Book base (open book) -->
+          <path d="M65 120L90 115L115 120L115 128L90 124L65 128Z" fill="#FF8C42"></path>
+          <!-- Book pages left -->
+          <path d="M65 120L65 126L90 122L90 115Z" fill="#FFF0E0"></path>
+          <!-- Book pages right -->
+          <path d="M115 120L115 126L90 122L90 115Z" fill="#FFFFFF"></path>
+          <!-- Book spine -->
+          <line x1="90" y1="115" x2="90" y2="124" stroke="#E67530" stroke-width="1.5"></line>
+          <!-- Tiny text lines on pages -->
+          <line x1="70" y1="118" x2="84" y2="117" stroke="#E67530" stroke-width="0.8" opacity="0.3"></line>
+          <line x1="72" y1="121" x2="83" y2="120" stroke="#E67530" stroke-width="0.8" opacity="0.2"></line>
+          <line x1="96" y1="117" x2="110" y2="118" stroke="#E67530" stroke-width="0.8" opacity="0.3"></line>
+          <line x1="97" y1="120" x2="108" y2="121" stroke="#E67530" stroke-width="0.8" opacity="0.2"></line>
+
+          <!-- === Lamp === -->
+          <!-- Lamp base -->
+          <rect x="126" y="120" width="16" height="4" rx="2" fill="#FFA76B"></rect>
+          <!-- Lamp pole -->
+          <rect x="132" y="96" width="4" height="24" rx="2" fill="#FFA76B"></rect>
+          <!-- Lamp shade -->
+          <path d="M122 96L146 96L140 84L128 84Z" fill="#FFD54F" opacity="0.8"></path>
+          <!-- Lamp light glow -->
+          <ellipse cx="134" cy="108" rx="12" ry="8" fill="#FFD54F" opacity="0.12"></ellipse>
+
+          <!-- === Child figure sitting cross-legged === -->
+          <!-- Head -->
+          <circle cx="90" cy="72" r="20" fill="#FFC698"></circle>
+          <!-- Hair -->
+          <path d="M70 66C70 54 78 45 90 45C102 45 110 54 110 66C110 63 105 57 90 57C75 57 70 63 70 66Z" fill="#FF8C42"></path>
+          <!-- Cute hair tuft -->
+          <path d="M85 46C86 40 90 38 92 42" stroke="#FF8C42" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+          <!-- Eyes (bigger, cuter) -->
+          <circle cx="83" cy="72" r="2.5" fill="#333333"></circle>
+          <circle cx="97" cy="72" r="2.5" fill="#333333"></circle>
+          <!-- Eye sparkles -->
+          <circle cx="84" cy="71" r="0.9" fill="#FFFFFF"></circle>
+          <circle cx="98" cy="71" r="0.9" fill="#FFFFFF"></circle>
+          <!-- Smile (happy, open) -->
+          <path d="M84 79C87 83 93 83 96 79" stroke="#333333" stroke-width="1.8" stroke-linecap="round" fill="none"></path>
+          <!-- Blush -->
+          <circle cx="77" cy="77" r="3" fill="#FFA76B" opacity="0.4"></circle>
+          <circle cx="103" cy="77" r="3" fill="#FFA76B" opacity="0.4"></circle>
+
+          <!-- Body (sitting, leaning slightly forward to read) -->
+          <path d="M76 90C76 88 78 86 82 86H98C102 86 104 88 104 90V112H76V90Z" fill="#FFA76B" rx="8"></path>
+          <!-- Arms reaching to book -->
+          <path d="M76 95C70 100 68 108 68 112" stroke="#FFC698" stroke-width="7" stroke-linecap="round" fill="none"></path>
+          <path d="M104 95C110 100 112 108 112 112" stroke="#FFC698" stroke-width="7" stroke-linecap="round" fill="none"></path>
+          <!-- Hands on book -->
+          <circle cx="67" cy="114" r="4.5" fill="#FFC698"></circle>
+          <circle cx="113" cy="114" r="4.5" fill="#FFC698"></circle>
+
+          <!-- Crossed legs -->
+          <path d="M78 112C72 116 66 118 62 116" stroke="#E67530" stroke-width="8" stroke-linecap="round" fill="none"></path>
+          <path d="M102 112C108 116 114 118 118 116" stroke="#E67530" stroke-width="8" stroke-linecap="round" fill="none"></path>
+
+          <!-- Small plant pot on the right -->
+          <rect x="12" y="120" width="14" height="12" rx="2" fill="#FFA76B" opacity="0.6"></rect>
+          <!-- Plant stem -->
+          <line x1="19" y1="120" x2="19" y2="108" stroke="#81C784" stroke-width="1.5" opacity="0.6"></line>
+          <!-- Plant leaf -->
+          <path d="M19 112C16 108 12 108 14 112C12 108 16 106 19 112Z" fill="#81C784" opacity="0.5"></path>
+          <path d="M19 110C22 106 26 106 24 110C26 106 22 104 19 110Z" fill="#81C784" opacity="0.5"></path>
+        </svg>
+      </div>
+
+      <!-- ===== 3. BRAND AREA ===== -->
+
+      <!-- Warm glow behind app icon -->
+      <div class="absolute pointer-events-none" style="top: 210px; left: 50%; transform: translateX(-50%); width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,140,66,0.15) 0%, transparent 70%);"></div>
+
+      <!-- App Icon -->
+      <div class="relative z-10 mb-2">
+        <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #FF8C42, #FFA76B); box-shadow: 0 4px 24px rgba(255,140,66,0.3);">
+          <!-- Sun with heart icon -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Heart in center -->
+            <path d="M18 26C18 26 10 20 10 15C10 12.2 12.2 10 15 10C16.5 10 17.8 10.7 18 12C18.2 10.7 19.5 10 21 10C23.8 10 26 12.2 26 15C26 20 18 26 18 26Z" fill="white"></path>
+            <!-- Sun rays around -->
+            <line x1="18" y1="2" x2="18" y2="6" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"></line>
+            <line x1="18" y1="30" x2="18" y2="34" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"></line>
+            <line x1="2" y1="18" x2="6" y2="18" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"></line>
+            <line x1="30" y1="18" x2="34" y2="18" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"></line>
+            <line x1="6.3" y1="6.3" x2="9.1" y2="9.1" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.5"></line>
+            <line x1="26.9" y1="26.9" x2="29.7" y2="29.7" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.5"></line>
+            <line x1="6.3" y1="29.7" x2="9.1" y2="26.9" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.5"></line>
+            <line x1="26.9" y1="9.1" x2="29.7" y2="6.3" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.5"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Product Name -->
+      <h1 class="relative z-10 font-bold text-center mb-1.5" style="color: #333333; font-family: var(--font-family-display); font-size: 22px; line-height: 1.3; letter-spacing: 0.02em; word-break: keep-all;">
+        不催打卡
+      </h1>
+
+      <!-- Slogan (two lines) -->
+      <p class="relative z-10 font-medium text-center mb-1" style="color: #FF8C42; font-family: var(--font-family-base); font-size: 15px; line-height: 1.6; word-break: keep-all;">
+        把催你去做，<br>变成一起说好再做
+      </p>
+
+      <!-- Subtitle -->
+      <p class="relative z-10 text-center mb-5" style="color: #999999; font-family: var(--font-family-base); font-size: 12px; line-height: 1.4;">
+        12-18 岁家庭的健康约定工具
+      </p>
+
+      <!-- ===== 4. ACCOUNT TYPE TOGGLE (card-style buttons) ===== -->
+      <div class="relative z-10 w-[80%] max-w-[320px] flex gap-3 mb-4">
+        <!-- Child account button -->
+        <button class="toggle-card active flex-1 h-12 rounded-2xl flex items-center justify-center gap-2 text-sm font-medium" style="font-family: var(--font-family-base);" data-account-type="child">
+          <!-- Sun icon (smaller, 20px, from role-select) -->
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="8" fill="currentColor"></circle>
+            <line x1="16" y1="3" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="16" y1="26" x2="16" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="3" y1="16" x2="6" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="26" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="6.7" y1="6.7" x2="8.8" y2="8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+            <line x1="23.2" y1="23.2" x2="25.3" y2="25.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+            <line x1="6.7" y1="25.3" x2="8.8" y2="23.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+            <line x1="23.2" y1="8.8" x2="25.3" y2="6.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+          </svg>
+          <span>孩子账号</span>
+        </button>
+        <!-- Parent account button -->
+        <button class="toggle-card inactive flex-1 h-12 rounded-2xl flex items-center justify-center gap-2 text-sm font-medium" style="font-family: var(--font-family-base);" data-account-type="parent">
+          <!-- Parent-child icon (smaller, 20px, from role-select) -->
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Adult head -->
+            <circle cx="10" cy="8" r="4" fill="currentColor"></circle>
+            <!-- Adult body -->
+            <path d="M5 16C5 13.8 6.8 12 9 12H11C13.2 12 15 13.8 15 16V20H5V16Z" fill="currentColor" opacity="0.9"></path>
+            <!-- Child head -->
+            <circle cx="22" cy="12" r="3" fill="currentColor"></circle>
+            <!-- Child body -->
+            <path d="M18.5 18C18.5 16.3 19.8 15 21.5 15H22.5C24.2 15 25.5 16.3 25.5 18V21H18.5V18Z" fill="currentColor" opacity="0.9"></path>
+            <!-- Connecting hands -->
+            <path d="M15 16C16.5 16.5 17.5 17.5 18.5 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path>
+          </svg>
+          <span>家长账号</span>
+        </button>
+      </div>
+
+      <!-- ===== 5. LOGIN FORM (white card) ===== -->
+      <div class="relative z-10 w-[80%] max-w-[320px] rounded-2xl p-5" style="background: #FFFFFF; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);">
+
+        <!-- Account input -->
+        <input type="text" class="login-input w-full rounded-xl px-4 py-3 text-sm mb-3" style="border: 1.5px solid var(--color-border); font-family: var(--font-family-base); color: var(--color-text-primary);" placeholder="请输入账号" />
+
+        <!-- Password input with eye toggle -->
+        <div class="relative mb-3">
+          <input id="password-input" type="password" class="login-input w-full rounded-xl px-4 py-3 pr-11 text-sm" style="border: 1.5px solid var(--color-border); font-family: var(--font-family-base); color: var(--color-text-primary);" placeholder="请输入密码" />
+          <button id="eye-toggle" class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center" style="background: none; border: none; cursor: pointer; padding: 4px; color: var(--color-text-tertiary);" aria-label="显示/隐藏密码">
+            <i data-lucide="eye" width="20" height="20"></i>
+          </button>
+        </div>
+
+        <!-- Forgot password -->
+        <div class="flex justify-end mb-4">
+          <button class="text-xs cursor-pointer" style="background: none; border: none; color: var(--brand-primary); font-family: var(--font-family-base); padding: 0;" data-dom-id="btn-forgot-password">忘记密码?</button>
+        </div>
+
+        <!-- Login buttons (only one visible at a time) -->
+        <button class="btn-login w-full h-12 rounded-2xl text-sm font-semibold text-white" style="border: none; cursor: pointer; font-family: var(--font-family-base);" data-dom-id="btn-login-child">
+          登录
+        </button>
+        <button class="btn-login w-full h-12 rounded-2xl text-sm font-semibold text-white" style="border: none; cursor: pointer; font-family: var(--font-family-base); display: none;" data-dom-id="btn-login-parent">
+          登录
+        </button>
+      </div>
+
+      <!-- ===== 6. BOTTOM HINT ===== -->
+      <div class="relative z-10 mt-5 mb-2">
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-full" style="background: rgba(255, 140, 66, 0.06); border: 1px solid rgba(255, 140, 66, 0.12);">
+          <span class="text-xs" style="color: var(--color-text-tertiary); font-family: var(--font-family-base);">还没有账号？</span>
+          <button class="text-xs font-medium cursor-pointer" style="background: none; border: none; color: var(--brand-primary); font-family: var(--font-family-base); padding: 0;" data-dom-id="btn-go-register">去注册</button>
+        </div>
+      </div>
+
+      <!-- ===== 7. BOTTOM WAVE DECORATION (same as role-select) ===== -->
+      <div class="absolute bottom-0 left-0 right-0 pointer-events-none" style="height: 60px; overflow: hidden;">
+        <svg viewBox="0 0 375 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block;">
+          <path d="M0 30C75 15 150 45 187 35C225 25 300 48 375 30V60H0V30Z" fill="#FFF0E0" opacity="0.4"></path>
+          <path d="M0 42C90 32 160 52 220 42C280 32 340 50 375 40V60H0V42Z" fill="#FFF0E0" opacity="0.25"></path>
+        </svg>
+      </div>
+
+    </main>
+
+    <script>
+  (function() {
+    'use strict';
+
+    // ========== Account Type Toggle ==========
+    var childPill = document.querySelector('[data-account-type="child"]');
+    var parentPill = document.querySelector('[data-account-type="parent"]');
+    var btnLoginChild = document.querySelector('[data-dom-id="btn-login-child"]');
+    var btnLoginParent = document.querySelector('[data-dom-id="btn-login-parent"]');
+
+    function setActiveAccount(type) {
+      if (type === 'child') {
+        childPill.classList.remove('inactive');
+        childPill.classList.add('active');
+        parentPill.classList.remove('active');
+        parentPill.classList.add('inactive');
+        btnLoginChild.style.display = 'block';
+        btnLoginParent.style.display = 'none';
+      } else {
+        parentPill.classList.remove('inactive');
+        parentPill.classList.add('active');
+        childPill.classList.remove('active');
+        childPill.classList.add('inactive');
+        btnLoginParent.style.display = 'block';
+        btnLoginChild.style.display = 'none';
+      }
+    }
+
+    childPill.addEventListener('click', function() {
+      setActiveAccount('child');
+    });
+
+    parentPill.addEventListener('click', function() {
+      setActiveAccount('parent');
+    });
+
+    // ========== Password Eye Toggle ==========
+    var eyeToggle = document.getElementById('eye-toggle');
+    var passwordInput = document.getElementById('password-input');
+    var passwordVisible = false;
+
+    eyeToggle.addEventListener('click', function() {
+      passwordVisible = !passwordVisible;
+      passwordInput.type = passwordVisible ? 'text' : 'password';
+      // Update icon
+      if (passwordVisible) {
+        eyeToggle.innerHTML = '<i data-lucide="eye-off" width="20" height="20"></i>';
+      } else {
+        eyeToggle.innerHTML = '<i data-lucide="eye" width="20" height="20"></i>';
+      }
+      lucide.createIcons();
+    });
+
+  })();
+    </script>
+    <script>lucide.createIcons();</script>
+
+    <style>
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .toggle-card {
+        transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+        cursor: pointer;
+        user-select: none;
+      }
+      .toggle-card.active {
+        background: var(--brand-primary-lightest);
+        color: var(--brand-primary);
+        border: 1.5px solid var(--brand-primary);
+        box-shadow: 0 2px 10px rgba(255, 140, 66, 0.15);
+      }
+      .toggle-card.inactive {
+        background: #FFFFFF;
+        color: var(--color-text-secondary);
+        border: 1px solid var(--color-border);
+        box-shadow: none;
+      }
+      .login-input {
+        transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        outline: none;
+        background: var(--color-bg);
+      }
+      .login-input::placeholder {
+        color: var(--color-text-tertiary);
+      }
+      .login-input:focus {
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        background: #FFFFFF;
+      }
+      .btn-login {
+        background: linear-gradient(135deg, #FF8C42, #FFA76B);
+        transition: opacity var(--transition-fast), transform var(--transition-fast);
+      }
+      .btn-login:active {
+        opacity: 0.85;
+        transform: scale(0.98);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修改密码</title>
+    <style id="theme-vars">
+/* 不催打卡 — Brand Design Tokens */
+/* Target: 12-18岁青少年家庭场景, 温暖友好轻松 */
+:root {
+  /* === Brand Primary === */
+  --brand-primary: #FF8C42;
+  --brand-primary-light: #FFA76B;
+  --brand-primary-lighter: #FFC698;
+  --brand-primary-lightest: #FFF0E0;
+  --brand-primary-dark: #E67530;
+
+  /* === Growth Green (semantic only, not brand identity) === */
+  --brand-green: #4CAF50;
+  --brand-green-light: #81C784;
+  --brand-green-lighter: #C8E6C9;
+  --brand-green-lightest: #E8F5E9;
+
+  /* === Emphasis / Alert === */
+  --brand-alert: #FF6B6B;
+  --brand-alert-light: #FF9E9E;
+  --brand-alert-lighter: #FFD4D4;
+
+  /* === Neutrals === */
+  --color-bg: #FFF8F0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #FFF1E2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E6D8;
+  --color-border-subtle: #F8F0E6;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #FFFFFF;
+
+  --color-text-link: #FF8C42;
+  --color-text-link-hover: #E67530;
+
+  /* === State Colors (semantic only) === */
+  --state-success: #4CAF50;
+  --state-warning: #FFB74D;
+  --state-error: #FF6B6B;
+  --state-info: #64B5F6;
+
+  /* === Typography === */
+  --font-family-base: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === Spacing === */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* === Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--brand-primary);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body style="font-family: var(--font-family-base); background: #FFF8F0;">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 h-12 flex items-center justify-between px-4" style="background: rgba(255, 248, 240, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border-subtle);">
+    <button data-dom-id="btn-back" class="flex items-center justify-center w-8 h-8 -ml-1" aria-label="返回">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <h1 class="text-base font-semibold" style="color: var(--color-text-primary);">修改密码</h1>
+    <div class="w-8 h-8"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-14 pb-24 px-5">
+
+    <!-- Form Card -->
+    <div class="rounded-2xl bg-white p-5" style="box-shadow: var(--shadow-sm);">
+
+      <!-- Field 1: 当前密码 -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium mb-2" style="color: var(--color-text-secondary);">当前密码</label>
+        <div class="pwd-field">
+          <input type="password" id="input-old-password" data-dom-id="input-old-password" placeholder="请输入当前密码" autocomplete="current-password">
+          <button type="button" class="eye-toggle" data-toggle="input-old-password" aria-label="显示密码">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-off">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" x2="23" y1="1" y2="23"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-on" style="display:none;">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Field 2: 新密码 -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium mb-2" style="color: var(--color-text-secondary);">新密码</label>
+        <div class="pwd-field">
+          <input type="password" id="input-new-password" data-dom-id="input-new-password" placeholder="请输入新密码" autocomplete="new-password">
+          <button type="button" class="eye-toggle" data-toggle="input-new-password" aria-label="显示密码">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-off">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" x2="23" y1="1" y2="23"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-on" style="display:none;">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Strength indicator bar -->
+        <div class="strength-bar mt-3">
+          <div class="strength-segment" id="str-seg-1"></div>
+          <div class="strength-segment" id="str-seg-2"></div>
+          <div class="strength-segment" id="str-seg-3"></div>
+        </div>
+        <div class="flex justify-between mt-1">
+          <span class="text-xs" style="color: var(--color-text-tertiary); width: 33.3%; text-align: center;" id="str-label-1">弱</span>
+          <span class="text-xs" style="color: var(--color-text-tertiary); width: 33.3%; text-align: center;" id="str-label-2">中</span>
+          <span class="text-xs" style="color: var(--color-text-tertiary); width: 33.3%; text-align: center;" id="str-label-3">强</span>
+        </div>
+        <!-- Password rules -->
+        <div class="flex flex-col gap-2 mt-3">
+          <div class="rule-item" id="rule-length">
+            <span class="rule-icon">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>至少8位字符</span>
+          </div>
+          <div class="rule-item" id="rule-letter-number">
+            <span class="rule-icon">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>包含字母和数字</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Field 3: 确认新密码 -->
+      <div>
+        <label class="block text-sm font-medium mb-2" style="color: var(--color-text-secondary);">确认新密码</label>
+        <div class="pwd-field">
+          <input type="password" id="input-confirm-password" data-dom-id="input-confirm-password" placeholder="请再次输入新密码" autocomplete="new-password">
+          <button type="button" class="eye-toggle" data-toggle="input-confirm-password" aria-label="显示密码">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-off">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" x2="23" y1="1" y2="23"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-on" style="display:none;">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Error hint -->
+        <p class="text-xs mt-2 hidden" id="confirm-error" style="color: var(--state-error);">两次密码不一致</p>
+      </div>
+
+    </div>
+
+    <!-- Tip text -->
+    <p class="text-center mt-4" style="color: var(--color-text-tertiary); font-size: 13px;">修改密码后需要重新登录</p>
+
+  </main>
+
+  <!-- Save Button (fixed bottom) -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 p-5" style="background: var(--color-bg); padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+    <button data-dom-id="btn-save-password" id="btn-save-password"
+            class="w-full h-12 rounded-xl text-base font-semibold text-white cursor-pointer cta-disabled"
+            style="background: linear-gradient(135deg, #FF8C42, #FF6B35); border: none; box-shadow: 0 2px 12px rgba(255,140,66,0.3); transition: opacity 200ms, transform 100ms;"
+            onmousedown="if(!this.classList.contains('cta-disabled'))this.style.transform='scale(0.97)'"
+            onmouseup="this.style.transform='scale(1)'"
+            onmouseleave="this.style.transform='scale(1)'">
+      保存
+    </button>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ========== Toast ==========
+    function showToast(message) {
+      var existing = document.querySelector('.toast-msg');
+      if (existing) existing.remove();
+
+      var toast = document.createElement('div');
+      toast.className = 'toast-msg';
+      toast.textContent = message;
+      toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:300;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:500;background:#E8F5E9;color:#4CAF50;border:1px solid #C8E6C9;opacity:0;transition:opacity 200ms ease,transform 200ms ease;pointer-events:none;';
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(function() {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      setTimeout(function() {
+        toast.style.opacity = '0';
+        setTimeout(function() { toast.remove(); }, 200);
+      }, 2000);
+    }
+
+    // ========== Eye toggle for password fields ==========
+    var eyeToggles = document.querySelectorAll('.eye-toggle');
+    eyeToggles.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = this.getAttribute('data-toggle');
+        var input = document.getElementById(targetId);
+        var eyeOff = this.querySelector('.eye-off');
+        var eyeOn = this.querySelector('.eye-on');
+
+        if (input.type === 'password') {
+          input.type = 'text';
+          eyeOff.style.display = 'none';
+          eyeOn.style.display = 'block';
+        } else {
+          input.type = 'password';
+          eyeOff.style.display = 'block';
+          eyeOn.style.display = 'none';
+        }
+      });
+    });
+
+    // ========== Password validation ==========
+    var inputOld = document.getElementById('input-old-password');
+    var inputNew = document.getElementById('input-new-password');
+    var inputConfirm = document.getElementById('input-confirm-password');
+    var btnSave = document.getElementById('btn-save-password');
+    var confirmError = document.getElementById('confirm-error');
+
+    // Strength segments
+    var seg1 = document.getElementById('str-seg-1');
+    var seg2 = document.getElementById('str-seg-2');
+    var seg3 = document.getElementById('str-seg-3');
+    var strLabel1 = document.getElementById('str-label-1');
+    var strLabel2 = document.getElementById('str-label-2');
+    var strLabel3 = document.getElementById('str-label-3');
+
+    // Rule items
+    var ruleLength = document.getElementById('rule-length');
+    var ruleLetterNumber = document.getElementById('rule-letter-number');
+
+    function hasLetter(str) { return /[a-zA-Z]/.test(str); }
+    function hasNumber(str) { return /[0-9]/.test(str); }
+
+    function getStrength(pwd) {
+      var score = 0;
+      if (pwd.length >= 8) score++;
+      if (hasLetter(pwd) && hasNumber(pwd)) score++;
+      if (pwd.length >= 12 && hasLetter(pwd) && hasNumber(pwd)) score++;
+      return score; // 0=none, 1=weak, 2=medium, 3=strong
+    }
+
+    function updateUI() {
+      var oldVal = inputOld.value;
+      var newVal = inputNew.value;
+      var confirmVal = inputConfirm.value;
+
+      // Rules
+      var lengthOk = newVal.length >= 8;
+      var letterNumOk = hasLetter(newVal) && hasNumber(newVal);
+
+      if (lengthOk) {
+        ruleLength.classList.add('passed');
+      } else {
+        ruleLength.classList.remove('passed');
+      }
+
+      if (letterNumOk) {
+        ruleLetterNumber.classList.add('passed');
+      } else {
+        ruleLetterNumber.classList.remove('passed');
+      }
+
+      // Strength bar
+      var strength = getStrength(newVal);
+
+      // Reset
+      seg1.className = 'strength-segment';
+      seg2.className = 'strength-segment';
+      seg3.className = 'strength-segment';
+      strLabel1.style.color = 'var(--color-text-tertiary)';
+      strLabel2.style.color = 'var(--color-text-tertiary)';
+      strLabel3.style.color = 'var(--color-text-tertiary)';
+
+      if (strength >= 1) {
+        seg1.classList.add('active-red');
+        strLabel1.style.color = '#FF6B6B';
+      }
+      if (strength >= 2) {
+        seg2.classList.add('active-yellow');
+        strLabel2.style.color = '#FFB74D';
+      }
+      if (strength >= 3) {
+        seg3.classList.add('active-green');
+        strLabel3.style.color = '#4CAF50';
+      }
+
+      // Confirm password error
+      if (confirmVal.length > 0 && confirmVal !== newVal) {
+        confirmError.classList.remove('hidden');
+      } else {
+        confirmError.classList.add('hidden');
+      }
+
+      // Enable/disable save button
+      var allFilled = oldVal.length > 0 && newVal.length >= 8 && confirmVal.length > 0;
+      var rulesOk = lengthOk && letterNumOk;
+      var matchOk = newVal === confirmVal;
+
+      if (allFilled && rulesOk && matchOk) {
+        btnSave.classList.remove('cta-disabled');
+      } else {
+        btnSave.classList.add('cta-disabled');
+      }
+    }
+
+    inputOld.addEventListener('input', updateUI);
+    inputNew.addEventListener('input', updateUI);
+    inputConfirm.addEventListener('input', updateUI);
+
+    // ========== Save button ==========
+    btnSave.addEventListener('click', function() {
+      if (this.classList.contains('cta-disabled')) return;
+      showToast('密码修改成功，请重新登录');
+      var btn = this;
+      btn.classList.add('cta-disabled');
+      setTimeout(function() {
+        btn.classList.remove('cta-disabled');
+      }, 1500);
+    });
+
+  })();
+  </script>
+  <script>lucide.createIcons();</script>
+
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+      }
+      [data-icon] svg {
+        width: 20px;
+        height: 20px;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      /* Password field wrapper */
+      .pwd-field {
+        position: relative;
+      }
+      .pwd-field input {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #EEEEEE;
+        border-radius: 12px;
+        padding: 0 48px 0 14px;
+        font-size: 15px;
+        background: #FAFAFA;
+        color: #333333;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 200ms, box-shadow 200ms;
+      }
+      .pwd-field input:focus {
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 2px rgba(255,140,66,0.1);
+      }
+      .pwd-field .eye-toggle {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-tertiary);
+      }
+      .pwd-field .eye-toggle:hover {
+        color: var(--color-text-secondary);
+      }
+      /* Strength bar */
+      .strength-bar {
+        display: flex;
+        gap: 4px;
+        height: 4px;
+      }
+      .strength-segment {
+        flex: 1;
+        height: 100%;
+        border-radius: 2px;
+        background: #EEEEEE;
+        transition: background 200ms ease;
+      }
+      .strength-segment.active-red { background: #FF6B6B; }
+      .strength-segment.active-yellow { background: #FFB74D; }
+      .strength-segment.active-green { background: #4CAF50; }
+      /* Rule checkmarks */
+      .rule-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+        transition: color 200ms;
+      }
+      .rule-item.passed {
+        color: var(--brand-green);
+      }
+      .rule-item .rule-icon {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1.5px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 200ms;
+        flex-shrink: 0;
+      }
+      .rule-item.passed .rule-icon {
+        background: var(--brand-green);
+        border-color: var(--brand-green);
+      }
+      /* CTA disabled */
+      .cta-disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+    </style>
+</body>
+</html>

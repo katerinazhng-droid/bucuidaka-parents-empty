@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家长价值承诺</title>
+    <style id="theme-vars">
+/* 不催打卡 — Brand Design Tokens */
+/* Target: 12-18岁青少年家庭场景, 温暖友好轻松 */
+:root {
+  /* === Brand Primary === */
+  --brand-primary: #FF8C42;
+  --brand-primary-light: #FFA76B;
+  --brand-primary-lighter: #FFC698;
+  --brand-primary-lightest: #FFF0E0;
+  --brand-primary-dark: #E67530;
+
+  /* === Growth Green (semantic only, not brand identity) === */
+  --brand-green: #4CAF50;
+  --brand-green-light: #81C784;
+  --brand-green-lighter: #C8E6C9;
+  --brand-green-lightest: #E8F5E9;
+
+  /* === Emphasis / Alert === */
+  --brand-alert: #FF6B6B;
+  --brand-alert-light: #FF9E9E;
+  --brand-alert-lighter: #FFD4D4;
+
+  /* === Neutrals === */
+  --color-bg: #FFF8F0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #FFF1E2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E6D8;
+  --color-border-subtle: #F8F0E6;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #FFFFFF;
+
+  --color-text-link: #FF8C42;
+  --color-text-link-hover: #E67530;
+
+  /* === State Colors (semantic only) === */
+  --state-success: #4CAF50;
+  --state-warning: #FFB74D;
+  --state-error: #FF6B6B;
+  --state-info: #64B5F6;
+
+  /* === Typography === */
+  --font-family-base: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === Spacing === */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* === Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--brand-primary);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body style="font-family: var(--font-family-base); margin: 0; padding: 0; min-height: 100vh; background: var(--color-bg);">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-10 h-14 flex items-center justify-between px-4" style="background: rgba(255, 248, 240, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border-subtle);">
+    <!-- Back button -->
+    <button data-dom-id="btn-back" class="w-8 h-8 flex items-center justify-center rounded-lg active:bg-black/5 transition-colors duration-150">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <!-- Center: empty -->
+    <div></div>
+    <!-- Step indicator -->
+    <span class="text-xs" style="color: #999999;">3 / 4</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="px-4 pt-6 pb-40">
+    <!-- Title Area -->
+    <div class="text-center mb-6" style="max-width: 80%; margin-left: auto; margin-right: auto;">
+      <h1 class="text-lg font-bold leading-snug" style="color: #333333; font-size: 18px;">如果有一种方式，让孩子愿意主动管理健康，你愿意尝试吗？</h1>
+      <p class="mt-2" style="color: #999999; font-size: 12px;">选一个最接近你想法的</p>
+    </div>
+
+    <!-- Option Cards -->
+    <div class="flex flex-col gap-3">
+
+      <!-- Option A: SELECTED (default) -->
+      <div class="value-card rounded-2xl p-4 relative cursor-pointer transition-all duration-200" data-dom-id="option-a" style="background: rgba(255,140,66,0.05); border: 1.5px solid var(--brand-primary); box-shadow: var(--shadow-sm);">
+        <!-- Left orange bar -->
+        <div class="left-bar absolute left-0 top-3 bottom-3 w-1 rounded-r-full" style="background: var(--brand-primary);"></div>
+        <!-- Top-right checkmark -->
+        <div class="checkmark-circle absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center" style="background: var(--brand-primary);">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="flex items-start gap-3">
+          <!-- Star / hope icon -->
+          <div class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--brand-primary-lightest);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-base font-bold" style="color: #333333;">愿意，只要孩子真的会配合</p>
+            <p class="text-xs mt-1" style="color: #999999;">关键是孩子得愿意参与</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B: Unselected -->
+      <div class="value-card rounded-2xl p-4 relative cursor-pointer transition-all duration-200" data-dom-id="option-b" style="background: white; border: 1px solid #EEEEEE; box-shadow: var(--shadow-sm);">
+        <div class="left-bar absolute left-0 top-3 bottom-3 w-1 rounded-r-full" style="background: var(--brand-primary); display: none;"></div>
+        <div class="checkmark-circle absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center" style="background: var(--brand-primary); display: none;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="flex items-start gap-3">
+          <!-- Thumbs up icon -->
+          <div class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--brand-green-lightest);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 22V11l3-6h4a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-2"></path>
+              <path d="M5 11h2v11H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"></path>
+              <path d="M10 5l1.5 3"></path>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-base font-bold" style="color: #333333;">愿意，但不知道从哪里开始</p>
+            <p class="text-xs mt-1" style="color: #999999;">需要有人告诉我具体怎么做</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option C: Unselected -->
+      <div class="value-card rounded-2xl p-4 relative cursor-pointer transition-all duration-200" data-dom-id="option-c" style="background: white; border: 1px solid #EEEEEE; box-shadow: var(--shadow-sm);">
+        <div class="left-bar absolute left-0 top-3 bottom-3 w-1 rounded-r-full" style="background: var(--brand-primary); display: none;"></div>
+        <div class="checkmark-circle absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center" style="background: var(--brand-primary); display: none;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="flex items-start gap-3">
+          <!-- Question mark / thought bubble icon -->
+          <div class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style="background: #FFEBEE;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-base font-bold" style="color: #333333;">有点犹豫，怕又变成另一种形式</p>
+            <p class="text-xs mt-1" style="color: #999999;">不想换了个方式还是一样的结果</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option D: Unselected -->
+      <div class="value-card rounded-2xl p-4 relative cursor-pointer transition-all duration-200" data-dom-id="option-d" style="background: white; border: 1px solid #EEEEEE; box-shadow: var(--shadow-sm);">
+        <div class="left-bar absolute left-0 top-3 bottom-3 w-1 rounded-r-full" style="background: var(--brand-primary); display: none;"></div>
+        <div class="checkmark-circle absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center" style="background: var(--brand-primary); display: none;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="flex items-start gap-3">
+          <!-- Heart icon -->
+          <div class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--brand-primary-lightest);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-base font-bold" style="color: #333333;">非常愿意，我们家的沟通需要改变</p>
+            <p class="text-xs mt-1" style="color: #999999;">不催促，用约定的方式一起成长</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bottom Fixed Area -->
+  <footer class="fixed bottom-0 left-0 right-0 z-10" style="background: var(--color-surface); border-top: 1px solid var(--color-border-subtle);">
+    <div class="px-4 pt-3 pb-3" style="padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));">
+      <button data-dom-id="btn-prev-question" class="w-full text-center mb-2 transition-colors duration-150" style="background: none; border: none; cursor: pointer; color: var(--color-text-tertiary); font-size: 13px;">
+        &larr; 回到上一题
+      </button>
+      <!-- Continue button -->
+      <button data-dom-id="btn-start-register" class="btn-register w-full h-14 rounded-[28px] text-white font-bold text-center transition-all duration-200 active:scale-[0.98]" style="font-size: 18px; background: linear-gradient(135deg, #FF8C42, #FF6B35); box-shadow: 0 2px 12px rgba(255,140,66,0.3); border: none; cursor: pointer;">
+        继续
+      </button>
+    </div>
+  </footer>
+
+  <!-- Interaction Script -->
+  <script>
+    // Card selection logic
+    document.querySelectorAll('.value-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        // Remove selection from all cards
+        document.querySelectorAll('.value-card').forEach(function(c) {
+          c.classList.remove('selected');
+          c.style.background = 'white';
+          c.style.border = '1px solid #EEEEEE';
+          c.style.boxShadow = 'var(--shadow-sm)';
+          // Hide left bar and checkmark
+          var leftBar = c.querySelector('.left-bar');
+          if (leftBar) leftBar.style.display = 'none';
+          var checkmark = c.querySelector('.checkmark-circle');
+          if (checkmark) checkmark.style.display = 'none';
+        });
+
+        // Apply selection to clicked card
+        card.classList.add('selected');
+        card.style.background = 'rgba(255,140,66,0.05)';
+        card.style.border = '1.5px solid var(--brand-primary)';
+        card.style.boxShadow = 'var(--shadow-md)';
+        // Show left bar
+        var bar = card.querySelector('.left-bar');
+        if (bar) bar.style.display = 'block';
+        // Show checkmark
+        var cm = card.querySelector('.checkmark-circle');
+        if (cm) cm.style.display = 'flex';
+      });
+    });
+
+    // Button hover effect
+    var continueBtn = document.querySelector('[data-dom-id="btn-start-register"]');
+    if (continueBtn) {
+      continueBtn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-1px)';
+        this.style.boxShadow = '0 4px 16px rgba(255,140,66,0.4)';
+      });
+      continueBtn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = '0 2px 12px rgba(255,140,66,0.3)';
+      });
+    }
+  </script>
+</body>
+</html>

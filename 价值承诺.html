@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家长价值补充</title>
+    <style id="theme-vars">
+/* 不催打卡 — Brand Design Tokens */
+/* Target: 12-18岁青少年家庭场景, 温暖友好轻松 */
+:root {
+  /* === Brand Primary === */
+  --brand-primary: #FF8C42;
+  --brand-primary-light: #FFA76B;
+  --brand-primary-lighter: #FFC698;
+  --brand-primary-lightest: #FFF0E0;
+  --brand-primary-dark: #E67530;
+
+  /* === Growth Green (semantic only, not brand identity) === */
+  --brand-green: #4CAF50;
+  --brand-green-light: #81C784;
+  --brand-green-lighter: #C8E6C9;
+  --brand-green-lightest: #E8F5E9;
+
+  /* === Emphasis / Alert === */
+  --brand-alert: #FF6B6B;
+  --brand-alert-light: #FF9E9E;
+  --brand-alert-lighter: #FFD4D4;
+
+  /* === Neutrals === */
+  --color-bg: #FFF8F0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #FFF1E2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E6D8;
+  --color-border-subtle: #F8F0E6;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #FFFFFF;
+
+  --color-text-link: #FF8C42;
+  --color-text-link-hover: #E67530;
+
+  /* === State Colors (semantic only) === */
+  --state-success: #4CAF50;
+  --state-warning: #FFB74D;
+  --state-error: #FF6B6B;
+  --state-info: #64B5F6;
+
+  /* === Typography === */
+  --font-family-base: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === Spacing === */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* === Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--brand-primary);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="font-[var(--font-family-base)] min-h-screen" style="background: var(--color-bg);">
+
+  <!-- Top Navigation Bar -->
+  <header class="h-14 sticky top-0 flex items-center justify-between px-4 border-b"
+          style="background: rgba(255, 248, 240, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--color-border-subtle);">
+    <!-- Back button -->
+    <button data-dom-id="btn-back" class="w-10 h-10 flex items-center justify-center rounded-full" style="color: var(--color-text-primary);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <!-- Center empty -->
+    <div></div>
+    <!-- Step indicator -->
+    <span class="text-xs" style="color: var(--color-text-tertiary); font-size: 12px;">4 / 4</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="px-0 pb-32" style="padding-top: 48px;">
+
+    <!-- Title Area -->
+    <div class="text-center px-6">
+      <h1 class="text-lg font-bold leading-tight" style="font-size: 18px; color: var(--color-text-primary); max-width: 85%; margin: 0 auto;">
+        不催打卡，不是又一个打卡工具
+      </h1>
+      <p class="mt-2.5" style="font-size: 14px; color: var(--brand-primary);">
+        它帮你把「催」变成「约定」
+      </p>
+    </div>
+
+    <!-- Value Cards -->
+    <div class="mt-10 mx-4 flex flex-col gap-4">
+
+      <!-- Card 1: Heart + Shield -->
+      <div class="rounded-2xl p-5 text-center" style="background: var(--color-surface); box-shadow: var(--shadow-sm);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto" style="background: var(--brand-primary-lightest);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <!-- Shield outline -->
+            <path d="M12 2l7 3.5v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10v-5L12 2z" stroke="#FF8C42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#FF8C42" fill-opacity="0.08"></path>
+            <!-- Heart inside shield -->
+            <path d="M12 9.5c-1-1.5-3-1.8-4-0.5s-0.5 3 4 6.5c4.5-3.5 5-4.8 4-6.5s-3-1-4 0.5z" stroke="#FF8C42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#FF8C42" fill-opacity="0.25"></path>
+          </svg>
+        </div>
+        <h2 class="mt-4 font-bold" style="font-size: 16px; color: var(--color-text-primary);">每一条约定，孩子都参与制定</h2>
+        <p class="mt-1.5" style="font-size: 13px; color: var(--color-text-tertiary); line-height: 1.5;">
+          有参与感的孩子，执行意愿是被动安排的3倍
+        </p>
+      </div>
+
+      <!-- Card 2: Lock / Eye-off (Privacy) -->
+      <div class="rounded-2xl p-5 text-center" style="background: var(--color-surface); box-shadow: var(--shadow-sm);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto" style="background: var(--brand-green-lightest);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <!-- Eye shape -->
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" stroke="#4CAF50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Eye pupil -->
+            <circle cx="12" cy="12" r="2.5" stroke="#4CAF50" stroke-width="1.5"></circle>
+            <!-- Slash through eye -->
+            <line x1="4" y1="20" x2="20" y2="4" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round"></line>
+          </svg>
+        </div>
+        <h2 class="mt-4 font-bold" style="font-size: 16px; color: var(--color-text-primary);">周期内不监控，周期后一起看</h2>
+        <p class="mt-1.5" style="font-size: 13px; color: var(--color-text-tertiary); line-height: 1.5;">
+          孩子感受到被信任，反而更愿意主动分享
+        </p>
+      </div>
+
+      <!-- Card 3: Growing Plant -->
+      <div class="rounded-2xl p-5 text-center" style="background: var(--color-surface); box-shadow: var(--shadow-sm);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto" style="background: var(--brand-primary-lightest);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <!-- Stem -->
+            <path d="M12 22V10" stroke="#FF8C42" stroke-width="1.8" stroke-linecap="round"></path>
+            <!-- Ground line -->
+            <path d="M6 22h12" stroke="#FF8C42" stroke-width="1.8" stroke-linecap="round"></path>
+            <!-- Leaf 1 (left, low) -->
+            <path d="M12 18c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="#FF8C42" fill-opacity="0.2" stroke="#FF8C42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Leaf 2 (right, mid) -->
+            <path d="M12 14c3 0 5-2 5-5-3 0-5 2-5 5z" fill="#FF8C42" fill-opacity="0.25" stroke="#FF8C42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Leaf 3 (left, top) -->
+            <path d="M12 10c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4z" fill="#FF8C42" fill-opacity="0.3" stroke="#FF8C42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Small top bud -->
+            <circle cx="12" cy="7" r="1.5" fill="#FF8C42" fill-opacity="0.35" stroke="#FF8C42" stroke-width="1.2"></circle>
+          </svg>
+        </div>
+        <h2 class="mt-4 font-bold" style="font-size: 16px; color: var(--color-text-primary);">完成的每个约定，都是信任存款</h2>
+        <p class="mt-1.5" style="font-size: 13px; color: var(--color-text-tertiary); line-height: 1.5;">
+          积累的不是打卡记录，而是孩子对你的信任
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bottom Fixed Area -->
+  <div class="fixed bottom-0 left-0 right-0 border-t pb-[env(safe-area-inset-bottom,0px)]"
+       style="background: var(--color-surface); border-color: var(--color-border-subtle);">
+    <div class="px-4 pt-4 pb-6">
+      <!-- Hint text -->
+      <p class="text-center mb-3" style="font-size: 12px; color: var(--color-text-tertiary);">准备好了吗？</p>
+      <!-- Main button -->
+      <button data-dom-id="btn-start-register"
+              class="btn-register w-full h-14 rounded-[28px] text-white font-bold text-center"
+              style="font-size: 18px; background: linear-gradient(135deg, #FF8C42, #FF6B35); box-shadow: 0 2px 12px rgba(255, 140, 66, 0.3);">
+        开始注册
+      </button>
+    </div>
+  </div>
+  <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+
+      .btn-register {
+        transition: transform 150ms ease, box-shadow 150ms ease;
+      }
+      .btn-register:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 18px rgba(255, 140, 66, 0.4);
+      }
+      .btn-register:active {
+        transform: scale(0.98);
+      }
+    </style>
+
+</body>
+</html>

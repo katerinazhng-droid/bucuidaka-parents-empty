@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人信息</title>
+    <style id="theme-vars">
+/* 不催打卡 — Brand Design Tokens */
+/* Target: 12-18岁青少年家庭场景, 温暖友好轻松 */
+:root {
+  /* === Brand Primary === */
+  --brand-primary: #FF8C42;
+  --brand-primary-light: #FFA76B;
+  --brand-primary-lighter: #FFC698;
+  --brand-primary-lightest: #FFF0E0;
+  --brand-primary-dark: #E67530;
+
+  /* === Growth Green (semantic only, not brand identity) === */
+  --brand-green: #4CAF50;
+  --brand-green-light: #81C784;
+  --brand-green-lighter: #C8E6C9;
+  --brand-green-lightest: #E8F5E9;
+
+  /* === Emphasis / Alert === */
+  --brand-alert: #FF6B6B;
+  --brand-alert-light: #FF9E9E;
+  --brand-alert-lighter: #FFD4D4;
+
+  /* === Neutrals === */
+  --color-bg: #FFF8F0;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #FFF1E2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E6D8;
+  --color-border-subtle: #F8F0E6;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #FFFFFF;
+
+  --color-text-link: #FF8C42;
+  --color-text-link-hover: #E67530;
+
+  /* === State Colors (semantic only) === */
+  --state-success: #4CAF50;
+  --state-warning: #FFB74D;
+  --state-error: #FF6B6B;
+  --state-info: #64B5F6;
+
+  /* === Typography === */
+  --font-family-base: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "PingFang SC", "Source Han Sans CN", "Noto Sans SC", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === Spacing === */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* === Radius === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--brand-primary);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body style="font-family: var(--font-family-base); background: #FFF8F0;">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 h-12 flex items-center justify-between px-4" style="background: rgba(255, 248, 240, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border-subtle);">
+    <button data-dom-id="btn-back" class="flex items-center justify-center w-8 h-8 -ml-1" aria-label="返回">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <h1 class="text-base font-semibold" style="color: var(--color-text-primary);">个人信息</h1>
+    <div class="w-8 h-8"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-14 pb-24 px-5">
+
+    <!-- Section 1: 头像编辑 -->
+    <section class="flex flex-col items-center mt-6 mb-8">
+      <div id="avatar-trigger" class="w-20 h-20 rounded-full flex items-center justify-center cursor-pointer" style="background: linear-gradient(135deg, #FFB74D, #FF9800);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <span id="avatar-change-text" class="text-sm mt-3 cursor-pointer" style="color: var(--brand-primary);">点击更换</span>
+      <input type="file" accept="image/*" id="avatar-file-input" style="display: none;">
+    </section>
+
+    <!-- Section 2: 表单字段 -->
+    <section class="rounded-2xl bg-white p-5" style="box-shadow: var(--shadow-sm);">
+
+      <!-- 账号 (read-only) -->
+      <div class="flex items-center justify-between py-3" style="border-bottom: 1px solid var(--color-border-subtle);">
+        <label class="text-sm shrink-0" style="color: var(--color-text-secondary); width: 60px;">账号</label>
+        <input type="text" value="bucuima01" readonly
+               class="flex-1 text-sm text-right outline-none"
+               style="background: #F5F5F5; border: none; padding: 8px 12px; border-radius: 8px; color: var(--color-text-tertiary);">
+      </div>
+
+      <!-- 昵称 (editable) -->
+      <div class="flex items-center justify-between py-3" style="border-bottom: 1px solid var(--color-border-subtle);">
+        <label class="text-sm shrink-0" style="color: var(--color-text-secondary); width: 60px;">昵称</label>
+        <div class="flex items-center flex-1 ml-3 gap-2">
+          <input type="text" value="妈妈" id="input-nickname"
+                 class="flex-1 text-sm text-right outline-none"
+                 style="background: transparent; border: 1px solid transparent; padding: 8px 12px; border-radius: 8px; color: var(--color-text-primary); transition: border-color 200ms, box-shadow 200ms;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 称呼 (dropdown) -->
+      <div class="flex items-center justify-between py-3 relative" id="dropdown-wrapper">
+        <label class="text-sm shrink-0" style="color: var(--color-text-secondary); width: 60px;">称呼</label>
+        <button id="dropdown-trigger" class="flex items-center justify-between flex-1 ml-3 text-sm text-right cursor-pointer"
+                style="background: transparent; border: none; padding: 8px 12px; border-radius: 8px; color: var(--color-text-primary);">
+          <span id="dropdown-value">妈妈</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+        <!-- Dropdown panel -->
+        <div id="dropdown-panel" class="dropdown-panel">
+          <div class="dropdown-option selected" data-value="妈妈">
+            <span>妈妈</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="dropdown-option" data-value="爸爸">
+            <span>爸爸</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="dropdown-option" data-value="外婆">
+            <span>外婆</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="dropdown-option" data-value="外公">
+            <span>外公</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="dropdown-option" data-value="奶奶">
+            <span>奶奶</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="dropdown-option" data-value="爷爷">
+            <span>爷爷</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="dropdown-option" data-value="其他">
+            <span>其他</span>
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Save Button (fixed bottom) -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 p-5" style="background: var(--color-bg); padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+    <button data-dom-id="btn-save-profile" id="btn-save-profile"
+            class="w-full h-12 rounded-xl text-base font-semibold text-white cursor-pointer"
+            style="background: linear-gradient(135deg, #FF8C42, #FF6B35); border: none; box-shadow: 0 2px 12px rgba(255,140,66,0.3);"
+            onmousedown="this.style.transform='scale(0.97)'"
+            onmouseup="this.style.transform='scale(1)'"
+            onmouseleave="this.style.transform='scale(1)'">
+      保存
+    </button>
+  </div>
+
+  <!-- Avatar Picker Bottom Sheet -->
+  <div id="avatar-sheet-overlay" class="avatar-sheet-overlay"></div>
+  <div id="avatar-sheet-panel" class="avatar-sheet-panel">
+    <div class="avatar-sheet-handle"></div>
+    <p class="text-sm font-semibold mb-2" style="color: var(--color-text-primary);">修改头像</p>
+    <div class="avatar-option" id="avatar-option-camera">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(255,140,66,0.1);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+      </div>
+      <span class="text-sm" style="color: var(--color-text-primary);">拍照</span>
+    </div>
+    <div class="avatar-option" id="avatar-option-album">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(76,175,80,0.1);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+          <circle cx="9" cy="9" r="2"/>
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+        </svg>
+      </div>
+      <span class="text-sm" style="color: var(--color-text-primary);">从相册选择</span>
+    </div>
+    <button class="w-full h-11 rounded-xl text-sm font-medium cursor-pointer mt-3" id="avatar-cancel" style="background: #F5F5F5; border: none; color: var(--color-text-secondary);">取消</button>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ========== Toast ==========
+    function showToast(message) {
+      var existing = document.querySelector('.toast-msg');
+      if (existing) existing.remove();
+
+      var toast = document.createElement('div');
+      toast.className = 'toast-msg';
+      toast.textContent = message;
+      toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:300;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:500;background:#E8F5E9;color:#4CAF50;border:1px solid #C8E6C9;opacity:0;transition:opacity 200ms ease,transform 200ms ease;pointer-events:none;';
+      document.body.appendChild(toast);
+
+      requestAnimationFrame(function() {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+      });
+
+      setTimeout(function() {
+        toast.style.opacity = '0';
+        setTimeout(function() { toast.remove(); }, 200);
+      }, 2000);
+    }
+
+    // ========== Avatar Picker Bottom Sheet ==========
+    var avatarOverlay = document.getElementById('avatar-sheet-overlay');
+    var avatarPanel = document.getElementById('avatar-sheet-panel');
+    var avatarTrigger = document.getElementById('avatar-trigger');
+    var avatarChangeText = document.getElementById('avatar-change-text');
+    var avatarCancel = document.getElementById('avatar-cancel');
+    var avatarOptionCamera = document.getElementById('avatar-option-camera');
+    var avatarOptionAlbum = document.getElementById('avatar-option-album');
+    var avatarFileInput = document.getElementById('avatar-file-input');
+
+    function openAvatarSheet() {
+      avatarOverlay.style.display = 'block';
+      requestAnimationFrame(function() {
+        avatarOverlay.classList.add('show');
+        avatarPanel.classList.add('show');
+      });
+    }
+
+    function closeAvatarSheet() {
+      avatarOverlay.classList.remove('show');
+      avatarPanel.classList.remove('show');
+      setTimeout(function() {
+        avatarOverlay.style.display = 'none';
+      }, 300);
+    }
+
+    avatarTrigger.addEventListener('click', openAvatarSheet);
+    avatarChangeText.addEventListener('click', openAvatarSheet);
+    avatarCancel.addEventListener('click', closeAvatarSheet);
+    avatarOverlay.addEventListener('click', closeAvatarSheet);
+
+    avatarOptionCamera.addEventListener('click', function() {
+      closeAvatarSheet();
+      avatarFileInput.click();
+    });
+
+    avatarOptionAlbum.addEventListener('click', function() {
+      closeAvatarSheet();
+      avatarFileInput.click();
+    });
+
+    avatarFileInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        showToast('头像已更新（原型演示）');
+      }
+    });
+
+    // ========== Nickname input focus style ==========
+    var nicknameInput = document.getElementById('input-nickname');
+    nicknameInput.addEventListener('focus', function() {
+      this.style.borderColor = 'var(--brand-primary)';
+      this.style.boxShadow = '0 0 0 2px rgba(255,140,66,0.1)';
+    });
+    nicknameInput.addEventListener('blur', function() {
+      this.style.borderColor = 'transparent';
+      this.style.boxShadow = 'none';
+    });
+
+    // ========== Dropdown ==========
+    var dropdownTrigger = document.getElementById('dropdown-trigger');
+    var dropdownPanel = document.getElementById('dropdown-panel');
+    var dropdownValue = document.getElementById('dropdown-value');
+    var dropdownOptions = dropdownPanel.querySelectorAll('.dropdown-option');
+    var isOpen = false;
+
+    function toggleDropdown() {
+      isOpen = !isOpen;
+      if (isOpen) {
+        dropdownPanel.classList.add('open');
+      } else {
+        dropdownPanel.classList.remove('open');
+      }
+    }
+
+    function closeDropdown() {
+      isOpen = false;
+      dropdownPanel.classList.remove('open');
+    }
+
+    dropdownTrigger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      toggleDropdown();
+    });
+
+    dropdownOptions.forEach(function(option) {
+      option.addEventListener('click', function() {
+        var value = this.getAttribute('data-value');
+        dropdownValue.textContent = value;
+
+        // Update selected state
+        dropdownOptions.forEach(function(o) { o.classList.remove('selected'); });
+        this.classList.add('selected');
+
+        closeDropdown();
+      });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!document.getElementById('dropdown-wrapper').contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    // ========== Save button ==========
+    var btnSave = document.getElementById('btn-save-profile');
+    btnSave.addEventListener('click', function() {
+      showToast('保存成功');
+    });
+
+  })();
+  </script>
+  <script>lucide.createIcons();</script>
+
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+      }
+      [data-icon] svg {
+        width: 20px;
+        height: 20px;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      /* Bottom sheet for avatar picker */
+      .avatar-sheet-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        background: rgba(0,0,0,0.4);
+        display: none;
+        opacity: 0;
+        transition: opacity 250ms ease;
+      }
+      .avatar-sheet-overlay.show {
+        display: block;
+        opacity: 1;
+      }
+      .avatar-sheet-panel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 151;
+        background: white;
+        border-radius: 20px 20px 0 0;
+        padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+        transform: translateY(100%);
+        transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .avatar-sheet-panel.show {
+        transform: translateY(0);
+      }
+      .avatar-sheet-handle {
+        width: 36px;
+        height: 4px;
+        background: #E0E0E0;
+        border-radius: 2px;
+        margin: 0 auto 16px;
+      }
+      .avatar-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        cursor: pointer;
+        transition: opacity 150ms;
+      }
+      .avatar-option:active { opacity: 0.6; }
+      .avatar-option + .avatar-option {
+        border-top: 1px solid var(--color-border-subtle);
+      }
+      /* Dropdown */
+      .dropdown-panel {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        z-index: 20;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow-float);
+        overflow: hidden;
+      }
+      .dropdown-panel.open {
+        display: block;
+      }
+      .dropdown-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: background 150ms;
+        font-size: 14px;
+        color: var(--color-text-primary);
+      }
+      .dropdown-option:hover, .dropdown-option:active {
+        background: var(--color-bg-subtle);
+      }
+      .dropdown-option .check-icon {
+        color: var(--brand-primary);
+        opacity: 0;
+      }
+      .dropdown-option.selected .check-icon {
+        opacity: 1;
+      }
+    </style>
+</body>
+</html>
